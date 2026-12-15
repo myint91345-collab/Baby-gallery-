@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For My Baby 🤍</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 18px;
+      background:
+        radial-gradient(circle at 15% 15%, #fff5f8 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, #f3f0ff 0%, transparent 45%),
+        linear-gradient(135deg, #ffffff 0%, #faf8fc 50%, #f5f2f9 100%);
+      font-family: sans-serif;
+      color: #2d2438;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .floating-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .petal {
+      position: absolute;
+      bottom: -30px;
+      font-size: 16px;
+      opacity: 0;
+      animation: floatGentle linear forwards;
+    }
+
+    @keyframes floatGentle {
+      0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+      20% { opacity: 0.75; }
+      85% { opacity: 0.65; }
+      100% { transform: translateY(-108vh) translateX(25px) rotate(35deg); opacity: 0; }
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .white-card {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1.5px solid #efe7f7;
+      border-radius: 30px;
+      padding: 26px 20px;
+      text-align: center;
+      backdrop-filter: blur(16px);
+      box-shadow:
+        0 20px 50px rgba(130, 100, 160, 0.14),
+        0 4px 15px rgba(0, 0, 0, 0.04);
+      animation: cardFade 0.65s ease-out;
+    }
+
+    @keyframes cardFade {
+      from { opacity: 0; transform: translateY(18px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .top-tag {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: #faf5ff;
+      border: 1px solid #eadcf8;
+      color: #8b5cf6;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      margin-bottom: 16px;
+    }
+
+    .pearl-orb {
+      width: 108px;
+      height: 108px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffffff, #f8f2ff 65%, #ede2fa 100%);
+      border: 2px solid #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 44px;
+      box-shadow:
+        0 14px 32px rgba(150, 120, 185, 0.2),
+        inset 0 2px 10px rgba(255, 255, 255, 0.9);
+      animation: softFloat 2.8s ease-in-out infinite;
+    }
+
+    @keyframes softFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    h1 {
+      font-size: 25px;
+      margin-bottom: 10px;
+      color: #362747;
+    }
+
+    .subtitle {
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: #6b5e7a;
+      margin-bottom: 22px;
+    }
+
+    .gallery-stage {
+      display: none;
+      animation: revealGallery 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes revealGallery {
+      from { opacity: 0; transform: translateY(18px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .polaroid-frame {
+      background: #ffffff;
+      padding: 10px 10px 16px;
+      border-radius: 22px;
+      border: 1px solid #f0e8f8;
+      box-shadow: 0 14px 35px rgba(110, 85, 140, 0.15);
+      margin-bottom: 14px;
+    }
+
+    .photo-box {
+      position: relative;
+      width: 100%;
+      height: 340px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(160deg, #faf5ff 0%, #fff2f8 100%);
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: opacity 0.3s ease, transform 0.45s ease;
+    }
+
+    .photo-box:hover img {
+      transform: scale(1.02);
+    }
+
+    .nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid #ece3f5;
+      background: rgba(255, 255, 255, 0.9);
+      color: #5b3e7a;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(91, 62, 122, 0.14);
+    }
+
+    .nav-prev { left: 10px; }
+    .nav-next { right: 10px; }
+
+    .counter-pill {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      color: #6c4b8f;
+      font-weight: bold;
+      font-size: 11.5px;
+      box-shadow: 0 3px 10px rgba(91, 62, 122, 0.1);
+    }
+
+    .polaroid-caption {
+      margin-top: 12px;
+      color: #4b3663;
+      font-weight: bold;
+      font-size: 14.5px;
+      line-height: 1.5;
+    }
+
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #e2d6f0;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .dot.active {
+      width: 20px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #b685f7, #f472b6);
+    }
+
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .primary-btn {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(90deg, #a875f5, #ec70b5);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(185, 120, 235, 0.3);
+    }
+
+    .primary-btn:active {
+      transform: scale(0.96);
+    }
+
+    .ghost-btn {
+      width: 100%;
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1.5px solid #e9def5;
+      background: #ffffff;
+      color: #6e528c;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .love-note {
+      margin-top: 15px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: #fcfaff;
+      border: 1px solid #ece0f8;
+      color: #4f3966;
+      font-size: 14.5px;
+      line-height: 1.65;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="floating-layer" id="floatingLayer"></div>
+
+  <div class="wrapper">
+    <div class="white-card">
+      <div class="top-tag">🤍 FOR MY BABY 🤍</div>
+
+      <div id="coverStage">
+        <div class="pearl-orb">🤍</div>
+        <h1>🤍 Baby လေး 🤍</h1>
+        <p class="subtitle">
+          အဖြူရောင်လေးလိုပဲ ဖြူစင်ပြီး အေးချမ်းစေတဲ့<br>
+          Baby လေးရဲ့ ပုံလေးတွေကို သိမ်းထားပေးတာပါ။
+        </p>
+      </div>
+
+      <div class="gallery-stage" id="galleryStage">
+        <div class="polaroid-frame">
+          <div class="photo-box">
+            <img id="slideImg" src="" alt="Baby Photo">
+            <button class="nav-arrow nav-prev" onclick="changeSlide(-1)">❮</button>
+            <button class="nav-arrow nav-next" onclick="changeSlide(1)">❯</button>
+            <div class="counter-pill" id="photoCounter">1 / 10</div>
+          </div>
+          <div class="polaroid-caption" id="photoCaption">အပြုံးလေးက အလှဆုံးပါ 🤍</div>
+        </div>
+        <div class="dots" id="dotsContainer"></div>
+      </div>
+
+      <div class="btn-stack">
+        <button class="primary-btn" id="mainBtn" onclick="handleMainAction()">ဖွင့်ကြည့်ရန် နှိပ်ပါ ✨</button>
+        <button class="ghost-btn" id="msgBtn" style="display:none;" onclick="nextLoveNote()">စာလေး ထပ်ဖတ်မယ် 💌</button>
+      </div>
+
+      <div class="love-note" id="loveNote"></div>
+    </div>
+  </div>
+
+  <script>
+    const fallbackArt = "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f7efff"/>
+            <stop offset="100%" stop-color="#ffeaf4"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="600" fill="url(#bg)"/>
+        <circle cx="130" cy="140" r="70" fill="#ffffff" opacity="0.65"/>
+        <circle cx="480" cy="460" r="90" fill="#ffffff" opacity="0.55"/>
+        <path d="M300 395 C300 395 190 322 190 245 C190 202 224 172 262 172 C284 172 300 185 300 198 C300 185 316 172 338 172 C376 172 410 202 410 245 C410 322 300 395 300 395 Z" fill="#d8b4fe" opacity="0.85"/>
+        <text x="300" y="455" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="bold" fill="#6b4c8d">🤍 BABY MEMORY 🤍</text>
+      </svg>
+    `);
+
+    const slides = [
+      { src: "1797088176662.jpg", caption: "အပြုံးလေးက အလှဆုံးပါ 🤍" },
+      { src: "1797088362488.jpg", caption: "ဂစ်တာလေးနဲ့ အရမ်းလိုက်ဖက်တယ် 🎸✨" },
+      { src: "1797088368263.jpg", caption: "ဘယ်အချိန်ကြည့်ကြည့် လှနေတာပဲ 🤍" },
+      { src: "1797088375658.jpg", caption: "နေရောင်အောက်မှာ ပိုပြီး တောက်ပနေတယ် ☀️" },
+      { src: "1797088379493.jpg", caption: "ရိုးရာဝတ်စုံလေးနဲ့ ကျက်သရေရှိလိုက်တာ 🌸" },
+      { src: "1797088383779.jpg", caption: "အပြုံးချိုချိုလေး အမြဲပိုင်ဆိုင်ပါစေ 🕊️" },
+      { src: "1797088595332.jpg", caption: "သံစဉ်လေးတွေလိုပဲ ငြိမ်းချမ်းစေတယ် 🎶" },
+      { src: "2353da195a8a464796d8edbbaf23333f.webp", caption: "ရှက်ပြုံးလေးက ချစ်ဖို့ကောင်းလွန်းတယ် ✨" },
+      { src: "9b7fb6cb03434672bf14bf03e1e2f9ff.webp", caption: "အပြုံးမပါပေမဲ့ အဖြူထည်လေးပါ 🥰" },
+      { src: "IMG_20261215_231856.jpg", caption: "အမှတ်တရ ပုံလေးတွေ အမြဲတမ်း သိမ်းထားမယ် 🌸" }
+    ];
+
+    const notes = [
+      "ကျန်းမာရေး မကောင်းနေတဲ့အချိန်မှာ ဘာမှစိတ်ပူမနေဘဲ ကိုယ့်ကိုယ်ကိုယ် ဂရုစိုက်ပြီး ကောင်းကောင်း အနားယူပါနော်။ အမြန်ဆုံးနေပြန်ကောင်းလာမှာပါ။ အားတင်းထားပီ အစားလဲများများစားနော်၊ ဆေးကိုလည်း မှန်မှန်သောက်ပါဦး။ ဖုန်းကိုလည်းအရမ်းကြီးမကြည့်နဲ့နော်။ ရာသီဥတုကလဲ အရမ်းအေးတယ် နွေး‌‌'ထွေးထွေးဝတ်။ မကျန်းမာတဲ့နေ့ရက်တွေ အမြန်ဆုံးပြီးဆုံးပြီး ပြုံးပျော်နေတဲ့ မျက်နှာလေး အမြန်ဆုံးပြန်ဖြစ်လာနိုင်ပါစေဗျ။ Fithing pr baby lay yay ။🤍",
+      "အမြန်ဆုံး နေပြန်ကောင်းလာမှာပါ၊ အားတင်းထားပြီး အစားလည်း နည်းနည်းစား၊ ဆေးလည်း မှန်မှန်သောက်ပါဦး 🕊️",
+      "မကျန်းမာတဲ့ နေ့ရက်တွေ အမြန်ပြီးဆုံးပြီး ပြုံးပျော်နေတဲ့ မျက်နှာလေးကို အမြန်ဆုံး ပြန်မြင်ရပါစေ ✨"
+    ];
+
+    let opened = false;
+    let currentIndex = 0;
+    let noteIndex = 0;
+
+    const coverStage = document.getElementById("coverStage");
+    const galleryStage = document.getElementById("galleryStage");
+    const mainBtn = document.getElementById("mainBtn");
+    const msgBtn = document.getElementById("msgBtn");
+    const slideImg = document.getElementById("slideImg");
+    const photoCaption = document.getElementById("photoCaption");
+    const photoCounter = document.getElementById("photoCounter");
+    const dotsContainer = document.getElementById("dotsContainer");
+    const loveNote = document.getElementById("loveNote");
+
+    slideImg.onerror = () => {
+      if (slideImg.src !== fallbackArt) {
+        slideImg.src = fallbackArt;
+      }
+    };
+
+    slides.forEach((_, idx) => {
+      const dot = document.createElement("div");
+      dot.className = "dot" + (idx === 0 ? " active" : "");
+      dot.onclick = () => goToSlide(idx);
+      dotsContainer.appendChild(dot);
+    });
+
+    function updateSlide() {
+      slideImg.style.opacity = "0.25";
+      setTimeout(() => {
+        slideImg.src = slides[currentIndex].src;
+        photoCaption.innerText = slides[currentIndex].caption;
+        slideImg.style.opacity = "1";
+      }, 140);
+
+      photoCounter.innerText = `${currentIndex + 1} / ${slides.length}`;
+      document.querySelectorAll(".dot").forEach((d, i) => {
+        d.classList.toggle("active", i === currentIndex);
+      });
+    }
+
+    function handleMainAction() {
+      if (!opened) {
+        opened = true;
+        coverStage.style.display = "none";
+        galleryStage.style.display = "block";
+        msgBtn.style.display = "block";
+        mainBtn.innerText = "နောက်တစ်ပုံ ကြည့်မယ် ❯";
+        updateSlide();
+        burstPetals(8);
+      } else {
+        currentIndex = (currentIndex + 1) % slides.length;
+        updateSlide();
+      }
+    }
+
+    function changeSlide(step) {
+      currentIndex = (currentIndex + step + slides.length) % slides.length;
+      updateSlide();
+    }
+
+    function goToSlide(index) {
+      currentIndex = index;
+      updateSlide();
+    }
+
+    function nextLoveNote() {
+      loveNote.style.display = "block";
+      loveNote.innerText = notes[noteIndex];
+      noteIndex = (noteIndex + 1) % notes.length;
+      burstPetals(5);
+    }
+
+    const floatingLayer = document.getElementById("floatingLayer");
+    const icons = ["🤍", "✨", "🕊️", "🌸"];
+
+    function spawnPetal(customLeft) {
+      const el = document.createElement("div");
+      el.className = "petal";
+      el.innerText = icons[Math.floor(Math.random() * icons.length)];
+      el.style.left = (customLeft !== undefined ? customLeft : Math.random() * 100) + "%";
+      el.style.fontSize = (14 + Math.random() * 10) + "px";
+      const duration = 5 + Math.random() * 4;
+      el.style.animationDuration = duration + "s";
+      floatingLayer.appendChild(el);
+      setTimeout(() => el.remove(), duration * 1000);
+    }
+
+    function burstPetals(count) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => spawnPetal(15 + Math.random() * 70), i * 90);
+      }
+    }
+
+    setInterval(() => spawnPetal(), 650);
+  </script>
+
+</body>
+</html>
